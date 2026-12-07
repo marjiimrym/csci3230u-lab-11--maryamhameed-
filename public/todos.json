@@ -1,0 +1,5 @@
+[
+  { "id": 1, "text": "Read the lab README", "done": true },
+  { "id": 2, "text": "Build the to-do list", "done": false },
+  { "id": 3, "text": "Add one of your own", "done": false }
+]
