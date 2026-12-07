@@ -17,6 +17,31 @@ export function useTodos() {
   //     return () => controller.abort() from the effect, and ignore the AbortError
   //     in your catch (if (err.name !== "AbortError") …)
 
+  //start with an empty array to display loading state
+  //started with an empty dependency array so fetch runs once and the component mounts
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("/todos.json", {signal: controller.signal}) //links feth request to controller
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      })
+      .then((data) => {
+        setTodos(data);
+        setStatus("ok");
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          setStatus("error");
+        }
+      });
+
+    return () => controller.abort(); //cancels the request if the component unmounts before it finishes,
+  }, []);
+
   function addTodo(text) {
     const id = Math.max(0, ...todos.map((t) => t.id)) + 1;
     setTodos([...todos, { id, text, done: false }]);
